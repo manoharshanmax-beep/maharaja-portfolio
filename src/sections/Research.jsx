@@ -35,7 +35,7 @@ export default function Research() {
   const pick = (f) => setField((c) => (c === f ? null : f))
   const found = field ? recordsForTopic(field) : []
   return (
-    <Section id="research" sky className="research">
+    <Section id="research" bg="#08090C" dust={{ shape: 'scatter', opacity: 0.3 }} className="research">
       <Heading id="research-title" lines={['Research That', 'Inspires Discovery.']} />
       <div className="network">
         <Stage className="network__stage" fallback={<div className="chips">{researchFields.map((f) => <button type="button" key={f} aria-pressed={field === f} onClick={() => pick(f)}>{f}</button>)}</div>}>
@@ -54,7 +54,7 @@ export default function Research() {
         </div>
       </div>
       <Output />
-      <div className="research__find" data-rise><h3 className="sub">Find a publication</h3><PublicationExplorer /></div>
+      <div className="research__find"><h3 className="sub">Find a publication</h3><PublicationExplorer /></div>
     </Section>
   )
 }

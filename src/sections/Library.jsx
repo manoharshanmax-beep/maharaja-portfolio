@@ -25,7 +25,7 @@ export default function Library() {
   const book = books.find((b) => b.id === id)
   const opener = useRef()
   return (
-    <Section id="publications" className="library">
+    <Section id="publications" tone="light" className="library">
       <div className="library__head">
         <Heading id="publications-title" lines={['The library.']} />
         <p>One book and two book chapters, published with ISBN. {desktop ? 'Take one off the shelf to open it.' : 'Swipe to browse.'}</p>

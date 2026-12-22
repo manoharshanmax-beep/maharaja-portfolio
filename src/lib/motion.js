@@ -32,8 +32,6 @@ export function scrollTo(target, instant = false) {
   else if (typeof el === 'number') window.scrollTo(0, el)
   else el.scrollIntoView()
 }
-
-export const pointer = { x: 0, y: 0 }
-addEventListener('pointermove', (e) => { pointer.x = (e.clientX / innerWidth) * 2 - 1; pointer.y = 1 - (e.clientY / innerHeight) * 2 }, { passive: true })
+export const scrollVelocity = () => lenis?.velocity || 0
 
 export { gsap, ScrollTrigger, useGSAP }

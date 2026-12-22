@@ -19,14 +19,14 @@ export default function Achievements() {
     ref.current.style.setProperty('--sy', `${e.clientY - r.top}px`)
   }
   return (
-    <Section id="achievements" className="achievements">
+    <Section id="achievements" bg="#08090C" dust={{ shape: 'scatter', opacity: 0.45 }} className="achievements">
       <div ref={ref} className="awards" onPointerMove={light}>
         <Heading id="achievements-title" lines={['Milestones', 'of Excellence.']} />
         <div className="awards__stage-wrap"><Stage className="awards__stage">{(live) => <AwardsScene live={live} awards={awards} active={active} />}</Stage></div>
         <ol className="awards__list">
           {awards.map((a, i) => (
             <li key={a.title} className={`award ${i === active ? 'is-on' : ''}`}>
-              <h3><span>{a.title}</span></h3>
+              <h3>{a.title}</h3>
               {(a.placement || a.organiser || a.date) && <p>{[a.placement, a.organiser, a.date].filter(Boolean).join(' · ')}</p>}
             </li>
           ))}

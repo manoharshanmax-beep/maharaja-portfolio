@@ -20,7 +20,7 @@ export default function Stage({ children, className = '', fallback, ...rest }) {
   return (
     <div ref={ref} className={`stage ${className}`} {...rest}>
       <Boundary fallback={fallback}>
-        <Suspense fallback={<span className="stage__wait skeleton" aria-hidden="true" />}>{near && children(live)}</Suspense>
+        <Suspense fallback={<span className="stage__wait" aria-hidden="true" />}>{near && children(live)}</Suspense>
       </Boundary>
     </div>
   )
