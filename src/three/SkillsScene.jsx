@@ -8,10 +8,10 @@ import { reduced } from '../lib/motion.js'
 
 /* An armillary sphere: one tilted ring per skill group. */
 const RINGS = [
-  { r: 1.45, tilt: [0.95, 0.12], speed: 0.045 },
-  { r: 2.2, tilt: [0.8, -0.14], speed: 0.04 },
-  { r: 2.95, tilt: [0.88, 0.16], speed: 0.036 },
-  { r: 3.65, tilt: [0.78, -0.06], speed: 0.032 },
+  { r: 1.45, tilt: [0.95, 0.12], speed: 0.045, colour: '#ffc83d' },
+  { r: 2.2, tilt: [0.8, -0.14], speed: 0.04, colour: '#ff923a' },
+  { r: 2.95, tilt: [0.88, 0.16], speed: 0.036, colour: '#7fc4ff' },
+  { r: 3.65, tilt: [0.78, -0.06], speed: 0.032, colour: '#3fdcca' },
 ]
 
 function Ring({ ring, items, start, active, onSelect, paused, labels }) {
@@ -27,10 +27,10 @@ function Ring({ ring, items, start, active, onSelect, paused, labels }) {
   const has = items.some((s) => s.name === active)
   return (
     <group ref={g} rotation={[ring.tilt[0], ring.tilt[1], 0]}>
-      <mesh><torusGeometry args={[ring.r, has ? 0.014 : 0.007, 8, 160]} /><meshStandardMaterial color="#d4af72" metalness={1} roughness={0.3} /></mesh>
+      <mesh><torusGeometry args={[ring.r, has ? 0.014 : 0.007, 8, 160]} /><meshStandardMaterial color={ring.colour} roughness={0.4} /></mesh>
       {items.map((s, i) => (
         <group key={s.name} ref={(n) => { nodes.current[i] = n }}>
-          <mesh onClick={(e) => { e.stopPropagation(); onSelect(s.name) }}><sphereGeometry args={[active === s.name ? 0.13 : 0.08, 24, 24]} /><meshStandardMaterial color="#f0cf8e" metalness={1} roughness={0.18} /></mesh>
+          <mesh onClick={(e) => { e.stopPropagation(); onSelect(s.name) }}><sphereGeometry args={[active === s.name ? 0.13 : 0.08, 24, 24]} /><meshStandardMaterial color={ring.colour} metalness={0.3} roughness={0.2} /></mesh>
           <Anchor labels={labels} id={s.name} />
         </group>
       ))}
@@ -52,8 +52,9 @@ function Scene({ groups, active, onSelect, paused, labels }) {
   return (
     <>
       <Studio />
+      <ambientLight intensity={0.8} />
       <group ref={group} scale={Math.min(1.12, viewport.width / 10)}>
-        <mesh ref={core}><icosahedronGeometry args={[0.62, 1]} /><meshStandardMaterial color="#d9b069" metalness={1} roughness={0.2} flatShading /></mesh>
+        <mesh ref={core}><icosahedronGeometry args={[0.62, 1]} /><meshStandardMaterial color="#ff923a" metalness={0.45} roughness={0.25} flatShading /></mesh>
         <Anchor labels={labels} id="core" />
         {groups.map(([name, items], i) => <Ring key={name} ring={RINGS[i]} items={items} start={starts[i]} active={active} onSelect={onSelect} paused={paused} labels={labels} />)}
       </group>

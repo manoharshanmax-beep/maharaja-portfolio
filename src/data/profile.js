@@ -36,6 +36,10 @@ export const profile = {
     'Student career guidance',
     'Data-driven research',
   ],
+  tools: [
+    'MS Office', 'Google Scholar', 'Mendeley', 'Google Workspace', 'Moodle LMS', 'edX', 'Edmodo LMS', 'Online assessment tools', 'Video conferencing', 'E-content development',
+    'OBS Studio', 'Screen recording', 'Canva', 'Web designing', 'Ad creation', 'Animation', 'Photoshop', 'Tamil and English typing',
+  ],
 }
 
 /* Counters. `pad` keeps the two-digit style, `plus` adds a + sign. */
@@ -50,12 +54,12 @@ export const stats = [
 ]
 
 export const education = [
-  { year: '2025', degree: 'Ph.D.', institution: 'PMT College, Melaneelithanallur', affiliation: 'Manonmaniam Sundaranar University' },
-  { year: '2017–2018', degree: 'M.Phil.', institution: 'G. Venkataswamy Naidu College, Kovilpatti', score: 86 },
-  { year: '2015–2017', degree: 'M.Com.', field: 'Computer Applications', institution: 'G. Venkataswamy Naidu College, Kovilpatti', score: 67.72 },
-  { year: '2012–2015', degree: 'B.Com.', field: 'Computer Applications', institution: 'G. Venkataswamy Naidu College, Kovilpatti', score: 68.62 },
-  { year: '2012', degree: 'Higher Secondary', institution: 'AV Higher Secondary School, Kovilpatti', score: 74.42 },
-  { year: '2010', degree: 'SSLC', institution: 'Viswakarma High School, Kovilpatti', score: 58 },
+  { year: '2025', degree: 'Ph.D.', institution: 'PMT College, Melaneelithanallur', affiliation: 'Manonmaniam Sundaranar University, Tirunelveli' },
+  { year: '2017–2018', degree: 'M.Phil.', institution: 'G. Venkataswamy Naidu College, Kovilpatti', affiliation: 'Manonmaniam Sundaranar University, Tirunelveli', score: 86 },
+  { year: '2015–2017', degree: 'M.Com.', field: 'Computer Applications', institution: 'G. Venkataswamy Naidu College, Kovilpatti', affiliation: 'Manonmaniam Sundaranar University, Tirunelveli', score: 67.72 },
+  { year: '2012–2015', degree: 'B.Com.', field: 'Computer Applications', institution: 'G. Venkataswamy Naidu College, Kovilpatti', affiliation: 'Manonmaniam Sundaranar University, Tirunelveli', score: 68.62 },
+  { year: '2012', degree: 'Higher Secondary', institution: 'AV Higher Secondary School, Kovilpatti', affiliation: 'State Board of Tamil Nadu', score: 74.42 },
+  { year: '2010', degree: 'SSLC', institution: 'Viswakarma High School, Kovilpatti', affiliation: 'State Board of Tamil Nadu', score: 58 },
 ]
 
 export const experience = [
@@ -67,9 +71,9 @@ export const experience = [
 /* Optional fields: publisher, year, link, description.
    Set `officialCover` to an image path when the real cover is available. */
 export const books = [
-  { id: 'business-organisation', kind: 'Book', title: 'Business Organisation', isbn: '978-93-87299-10-5', publisher: 'ABC Publication, Delhi', topics: ['Commerce'], colour: '#14233f', foil: '#e2c086' },
-  { id: 'tourism-industry', kind: 'Book chapter', title: 'Tourism Industry – Issues and Challenges in Global Perspective', isbn: '978-93-341-8810-3', topics: ['Commerce'], colour: '#6b2430', foil: '#f0d6a4' },
-  { id: 'emerging-trends', kind: 'Book chapter', title: 'Emerging Trends in Commerce and Management', isbn: '978-81-183819-0-7', topics: ['Commerce'], colour: '#1f4a43', foil: '#e9cd97' },
+  { id: 'business-organisation', kind: 'Book', title: 'Business Organisation', isbn: '978-93-87299-10-5', publisher: 'ABC Publication, Delhi', topics: ['Commerce'], colour: '#1546b8', foil: '#ffffff' },
+  { id: 'tourism-industry', kind: 'Book chapter', title: 'Tourism Industry – Issues and Challenges in Global Perspective', isbn: '978-93-341-8810-3', topics: ['Commerce'], colour: '#f47b20', foil: '#ffffff' },
+  { id: 'emerging-trends', kind: 'Book chapter', title: 'Emerging Trends in Commerce and Management', isbn: '978-81-183819-0-7', topics: ['Commerce'], colour: '#0f8f83', foil: '#ffffff' },
 ]
 
 /* Research output totals. One mark is drawn per paper. */

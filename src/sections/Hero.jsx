@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import cut from '../assets/portrait-cutout-1122.webp'
-import cutSmall from '../assets/portrait-cutout-640.webp'
-import { profile } from '../data/profile.js'
+import { profile, stats } from '../data/profile.js'
 import { gsap, useGSAP, ScrollTrigger, reduced, finePointer, DESKTOP, scrollTo } from '../lib/motion.js'
 import { setDust } from '../lib/dustStore.js'
+import Img from '../components/Img.jsx'
 import { Chars } from '../components/Text.jsx'
 import Button, { CvButton } from '../components/Button.jsx'
 
-const SYMBOLS = [['Σ', 4, 20, 1.4], ['χ²', 88, 16, 0.9], ['β', 93, 52, 1.6], ['σ', 10, 62, 0.8], ['₹', 80, 82, 1.2], ['R²', 0, 42, 1.1], ['μ', 70, 5, 0.7], ['H₀', 98, 33, 0.6], ['∫', 18, 6, 1]]
+const SYMBOLS = [['Σ', 4, 20, 1.4], ['χ²', 88, 16, 0.9], ['β', 93, 52, 1.6], ['σ', 10, 62, 0.8], ['₹', 80, 82, 1.2], ['Dr', 0, 42, 1.1], ['μ', 70, 5, 0.7], ['Cr', 97, 33, 0.9], ['↗', 18, 6, 1]]
+const cut = `${import.meta.env.BASE_URL}img/hero-800.webp`
+const BARS = [22, 34, 30, 48, 58, 74, 92]
 const RINGS = [[330, 74, -16, 15], [385, 104, 11, 21], [292, 128, -38, 27]]
 
 function RotatingTitle() {
@@ -57,6 +58,7 @@ export default function Hero({ play }) {
       .fromTo('.hero__portrait', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(-10% -10% 0% -10%)', duration: 1.9, ease: 'expo.inOut' }, 0)
       .from('.hero__portrait img', { scale: 1.16, duration: 2.4 }, 0.3)
       .from('.hero__beam', { opacity: 0, scale: 0.6, duration: 1.8 }, 0.5)
+      .from('.hero__bars i', { scaleY: 0, stagger: 0.09, duration: 1.3, ease: 'back.out(1.3)' }, 0.5)
       .from('.hero__h .chars__c i', { yPercent: 118, rotate: 8, stagger: 0.045, duration: 1.4 }, 0.45)
       .from('.hero__fade', { y: 26, opacity: 0, stagger: 0.09, duration: 1.1 }, 1)
       .from('.orbits', { opacity: 0, scale: 0.8, transformOrigin: '50% 50%', duration: 1.8 }, 0.9)
@@ -95,10 +97,11 @@ export default function Hero({ play }) {
       <div className="hero__ghost" aria-hidden="true">COMMERCE</div>
       <div className="hero__stage">
         <div className="hero__beam" data-depth="-14" />
+        <div className="hero__bars" data-depth="-34" aria-hidden="true">{BARS.map((h, i) => <i key={i} style={{ height: `${h}%` }} />)}</div>
         <div data-depth="-22" className="hero__layer"><Orbits /></div>
         <div className="hero__layer" data-depth="16">
           <div className="hero__portrait">
-            <img src={cut} srcSet={`${cutSmall} 640w, ${cut} 1122w`} sizes="(min-width: 900px) 48vw, 90vw" width="1122" height="1402" alt="Portrait of Dr. M. Maharaja in a dark blazer and cream shirt" fetchPriority="high" />
+<Img name="hero" eager className="img--cut" sizes="(min-width: 900px) 48vw, 90vw" alt="Portrait of Dr. M. Maharaja in a dark blazer and cream shirt" />
             <span className="hero__glint" style={{ maskImage: `url(${cut})`, WebkitMaskImage: `url(${cut})` }} />
           </div>
         </div>
@@ -121,6 +124,7 @@ export default function Hero({ play }) {
           </div>
         </div>
       </div>
+      <div className="ticker" aria-hidden="true">{[0, 1].map((k) => <ul key={k}>{stats.map((t) => <li key={t.label}><b>▲ {t.value}{t.plus && '+'}</b>{t.label}</li>)}</ul>)}</div>
       <button type="button" className="hero__scroll hero__fade" onClick={() => scrollTo('about')}><span>Scroll</span><i aria-hidden="true" /></button>
     </section>
   )

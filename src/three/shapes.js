@@ -55,15 +55,13 @@ const emblem = (n) =>
       const bx = Math.cos(a) * 1.62, by = Math.sin(a) * 1.62
       return [bx + Math.cos(dir) * t * 0.42 - Math.sin(dir) * w, by + Math.sin(dir) * t * 0.42 + Math.cos(dir) * w, 0]
     }
-    if (r < 0.84) {
-      /* mortarboard: flattened diamond */
-      let a = rnd(1, -1), b = rnd(1, -1)
-      if (Math.random() < 0.45) Math.random() < 0.5 ? (a = Math.sign(a)) : (b = Math.sign(b))
-      return [(a - b) * 0.68, 0.42 + (a + b) * 0.27, 0]
-    }
-    if (r < 0.95) { const x = rnd(0.66, -0.66); const top = 0.42 - 0.54 + Math.abs(x) * 0.4; return [x, top - rnd(0.44) + Math.abs(x) * 0.05, 0.05] }
-    const t = Math.random()
-    return t < 0.5 ? [1.28 + j(), 0.4 - t * 1.5, 0] : [1.28 + rnd(0.07, -0.07), -0.36 - rnd(0.24), 0]
+    /* the rupee sign: two bars, a bowl and a leg */
+    const w = () => rnd(0.085, -0.085), t = Math.random()
+    if (r < 0.7) return [-0.68 + t * 1.36, 0.92 + w(), j()]
+    if (r < 0.78) return [-0.68 + t * 1.36, 0.44 + w(), j()]
+    if (r < 0.9) { const a = Math.PI / 2 - t * Math.PI; const q = 0.48 + w(); return [-0.02 + Math.cos(a) * q * 1.05, 0.44 + Math.sin(a) * q, j()] }
+    if (r < 0.93) return [-0.68 + t * 0.7, -0.04 + w(), j()]
+    return [-0.5 + t * 0.98 + w(), -0.04 - t * 1.05, j()]
   })
 
 const halo = (n, w) =>
@@ -75,13 +73,13 @@ const halo = (n, w) =>
     return [Math.cos(a) * r, Math.sin(a) * r, rnd(0.5, -0.5) - 1]
   })
 
-const helix = (n) =>
+/* A rising bar chart, one column per qualification. */
+const bars = (n) =>
   fill(n, (i) => {
-    const y = rnd(5.4, -5.4)
-    const a = y * 0.95
-    if (i % 5 === 0) { const t = rnd(1, -1); const q = Math.round(y * 2.4) / 2.4; const b = q * 0.95; return [Math.cos(b) * t * 1.7, q, Math.sin(b) * t * 1.7] }
-    const p = i % 2 ? Math.PI : 0
-    return [Math.cos(a + p) * 1.7 + rnd(0.1, -0.1), y, Math.sin(a + p) * 1.7 + rnd(0.1, -0.1)]
+    const k = i % 6, h = 1.2 + k * 1.25
+    const edge = Math.random() < 0.6
+    const x = edge ? (Math.random() < 0.5 ? 0.36 : -0.36) : rnd(0.36, -0.36)
+    return [-3 + k * 1.15 + x, -4.2 + (edge ? rnd(h) : Math.random() < 0.6 ? h : rnd(h)), rnd(0.36, -0.36)]
   })
 
 const wave = (n, w) =>
@@ -96,9 +94,8 @@ export function makeShape(name, n, viewW, desktop) {
     case 'book': return place(book(n), { y: desktop ? 0.55 : 0.7, s: Math.min(1, viewW / 6), rx: 0.78 })
     case 'emblem': return place(emblem(n), { y: 0.95, s: Math.min(0.92, viewW / 6) })
     case 'halo': return place(halo(n, viewW), { x: right, y: desktop ? 0 : 1.2, s: desktop ? 1 : 0.62 })
-    case 'helix': return place(helix(n), { x: desktop ? viewW * 0.36 : viewW * 0.3, z: -2, rz: -0.16 })
+    case 'bars': return place(bars(n), { x: desktop ? viewW * 0.16 : 0, y: desktop ? 0 : 0.6, z: -2, s: desktop ? 1.15 : 0.7, ry: -0.35 })
     case 'wave': return wave(n, viewW)
-    case 'finale': return place(book(n), { x: right, y: desktop ? -1.1 : 1.6, s: desktop ? 1.1 : viewW / 6, rx: 0.72, ry: -0.35 })
     default: return scatter(n, viewW)
   }
 }

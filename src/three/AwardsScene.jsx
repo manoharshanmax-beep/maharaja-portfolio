@@ -7,8 +7,8 @@ import { reduced } from '../lib/motion.js'
 import { pointer } from '../lib/dustStore.js'
 
 const extrude = (shape, depth = 0.22) => new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelSize: 0.035, bevelThickness: 0.04, bevelSegments: 4, curveSegments: 40 }).center()
-const Gold = (p) => <meshStandardMaterial color="#dcae5f" metalness={1} roughness={0.24} envMapIntensity={1.5} emissive="#8a5a1c" emissiveIntensity={0.42} {...p} />
-const Dark = () => <meshStandardMaterial color="#141c2e" metalness={0.5} roughness={0.35} />
+const Gold = (p) => <meshStandardMaterial color="#ff9a3d" metalness={0.75} roughness={0.24} envMapIntensity={1.4} emissive="#c2530a" emissiveIntensity={0.4} {...p} />
+const Dark = () => <meshStandardMaterial color="#2563eb" metalness={0.3} roughness={0.35} />
 
 function Poster() {
   return (
@@ -70,11 +70,11 @@ function Scroll() {
   }, [])
   return (
     <group>
-      <mesh geometry={sheet}><meshStandardMaterial color="#efe3c6" side={THREE.DoubleSide} roughness={0.8} /></mesh>
-      {[0.55, 0.35, 0.15, -0.05, -0.25, -0.45].map((y, i) => <mesh key={y} position={[i % 2 ? -0.06 : 0, y, Math.sin(y * 2.2) * 0.12 + 0.012]}><boxGeometry args={[i % 2 ? 0.9 : 1.02, 0.028, 0.012]} /><meshStandardMaterial color="#8a6526" /></mesh>)}
+      <mesh geometry={sheet}><meshStandardMaterial color="#ffffff" side={THREE.DoubleSide} roughness={0.8} /></mesh>
+      {[0.55, 0.35, 0.15, -0.05, -0.25, -0.45].map((y, i) => <mesh key={y} position={[i % 2 ? -0.06 : 0, y, Math.sin(y * 2.2) * 0.12 + 0.012]}><boxGeometry args={[i % 2 ? 0.9 : 1.02, 0.028, 0.012]} /><meshStandardMaterial color="#2563eb" /></mesh>)}
       {[0.93, -0.93].map((y) => (
         <group key={y} position={[0, y, 0]} rotation-z={Math.PI / 2}>
-          <mesh><cylinderGeometry args={[0.13, 0.13, 1.55, 40]} /><meshStandardMaterial color="#e6d7b2" roughness={0.7} /></mesh>
+          <mesh><cylinderGeometry args={[0.13, 0.13, 1.55, 40]} /><meshStandardMaterial color="#dfeaff" roughness={0.7} /></mesh>
           <mesh><cylinderGeometry args={[0.055, 0.055, 2.05, 24]} /><Gold /></mesh>
           {[1.03, -1.03].map((k) => <mesh key={k} position-y={k}><sphereGeometry args={[0.1, 24, 24]} /><Gold /></mesh>)}
         </group>
@@ -96,7 +96,27 @@ function Mask() {
   }, [])
   return <mesh geometry={geo}><Gold side={THREE.DoubleSide} /></mesh>
 }
-const SYMBOLS = { poster: Poster, gear: Gear, nib: Nib, scroll: Scroll, mask: Mask }
+function Cup() {
+  const geo = useMemo(() => new THREE.LatheGeometry([[0, -1.25], [0.62, -1.25], [0.62, -1.08], [0.2, -0.92], [0.13, -0.5], [0.2, -0.3], [0.62, 0], [0.8, 0.45], [0.84, 1.05], [0.76, 1.05], [0.7, 0.45], [0.5, 0.08], [0, -0.12]].map(([x, y]) => new THREE.Vector2(x, y)), 72), [])
+  return (
+    <group>
+      <mesh geometry={geo}><Gold side={THREE.DoubleSide} /></mesh>
+      {[1, -1].map((d) => <mesh key={d} position={[d * 0.86, 0.5, 0]} rotation-z={d > 0 ? -Math.PI / 2 : Math.PI / 2}><torusGeometry args={[0.34, 0.06, 14, 40, Math.PI]} /><Gold /></mesh>)}
+      <mesh position-y={-1.38}><boxGeometry args={[1.35, 0.26, 1.35]} /><Dark /></mesh>
+    </group>
+  )
+}
+function Medal() {
+  return (
+    <group>
+      {[1, -1].map((d) => <mesh key={d} position={[d * 0.34, 0.92, -0.06]} rotation-z={d * -0.42}><boxGeometry args={[0.36, 1.35, 0.05]} /><Dark /></mesh>)}
+      <mesh position-y={-0.35} rotation-x={Math.PI / 2}><cylinderGeometry args={[0.86, 0.86, 0.15, 80]} /><Gold /></mesh>
+      <mesh position={[0, -0.35, 0.08]}><torusGeometry args={[0.7, 0.03, 12, 80]} /><Gold /></mesh>
+      <mesh position={[0, -0.35, 0.1]} rotation-x={Math.PI / 2}><cylinderGeometry args={[0.42, 0.42, 0.08, 5]} /><Dark /></mesh>
+    </group>
+  )
+}
+const SYMBOLS = { poster: Poster, gear: Gear, nib: Nib, scroll: Scroll, mask: Mask, cup: Cup, medal: Medal }
 
 function Item({ symbol, on }) {
   const g = useRef()
@@ -123,7 +143,7 @@ function Scene({ awards, active }) {
   return (
     <>
       <Studio warm={1.3} />
-      <pointLight ref={light} intensity={45} color="#ffe2ac" />
+      <pointLight ref={light} intensity={45} color="#ffffff" />
       <group ref={turn} position-y={0.32}>{awards.map((a, i) => <Item key={a.title} symbol={a.symbol} on={i === active} />)}</group>
       <group position-y={-1.62}>
         <mesh><cylinderGeometry args={[0.95, 1.02, 0.22, 80]} /><Dark /></mesh>

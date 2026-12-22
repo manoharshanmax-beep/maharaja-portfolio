@@ -24,7 +24,7 @@ All facts live in two files. No other file needs changing.
 | `src/data/profile.js` | Name, titles, statistics, education, experience, books, papers, skills |
 | `src/data/archive.js` | Lectures, academic activities, awards |
 
-The site shows a detail only when it exists. Adding `institution`, `date`, `year` or `type` to a lecture makes them appear on its card, and turns on the year and programme-type filters. Adding entries to an activity category turns it into an expandable list and puts them in the archive search.
+The records come from his resume. The site shows a detail only when it exists. Adding `institution`, `date`, `year` or `type` to a lecture makes them appear on its card, and turns on the year and programme-type filters. Adding entries to an activity category turns it into an expandable list and puts them in the archive search.
 
 ```js
 // src/data/archive.js, format only
@@ -62,4 +62,4 @@ src/styles/      one stylesheet per area
 src/lib/         scrolling, particles, contact settings
 ```
 
-The original portrait is `public/portrait-original.png`. The hero uses the same photograph with only its background removed.
+Photos load from `public/img` in three sizes (AVIF and WebP) with a skeleton until ready. The original portrait is `public/portrait-original.png`. The hero uses the same photograph with only its background removed.

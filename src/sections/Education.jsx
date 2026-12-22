@@ -25,7 +25,7 @@ export default function Education() {
     })
   }, { scope: ref })
   return (
-    <Section id="education" bg="#101827" dust={{ shape: 'helix', opacity: 0.5 }} className="education">
+    <Section id="education" bg="#123fa6" dust={{ shape: 'bars', opacity: 0.55 }} className="education">
       <div ref={ref}>
         <Heading id="education-title" lines={['Educational', 'journey.']} />
         <div className="edu-wrap">

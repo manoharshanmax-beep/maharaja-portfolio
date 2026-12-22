@@ -3,7 +3,7 @@
 .about__h { margin-left: 8vw; }
 .about__h .line + .line { margin-left: 1.1em; }
 .about__grid { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(32px, 7vw, 120px); margin-top: clamp(40px, 9vh, 110px); }
-.about__photo { overflow: hidden; aspect-ratio: 4 / 5; box-shadow: 0 40px 80px -30px rgb(16 24 39 / .5); }
+.about__photo { overflow: hidden; aspect-ratio: 4 / 5; box-shadow: 0 40px 80px -30px rgb(13 45 120 / .5); }
 .about__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; filter: url(#warp); }
 .about__text { align-self: end; }
 .about__lead { font: 500 clamp(1.55rem, 2.5vw, 2.55rem)/1.32 var(--display); letter-spacing: -.01em; }
@@ -19,8 +19,8 @@
 .stat--5 { grid-column: span 5; }
 .stat--6 { grid-column: span 7; }
 .stat__in { position: relative; height: 100%; padding: 26px 28px; display: flex; flex-direction: column; justify-content: space-between; background: var(--navy); color: var(--ivory); border-radius: 4px; overflow: hidden; }
-.stat__in::before { content: ''; position: absolute; inset: 0; background: radial-gradient(320px circle at var(--mx, 85%) var(--my, 10%), rgb(212 175 114 / .32), transparent 70%); opacity: .5; transition: opacity .5s; }
-.stat__in::after { content: ''; position: absolute; inset: 0; padding: 1px; border-radius: inherit; background: radial-gradient(260px circle at var(--mx, 100%) var(--my, 0%), #f5d9a2, rgb(212 175 114 / .16) 70%); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.stat__in::before { content: ''; position: absolute; inset: 0; background: radial-gradient(320px circle at var(--mx, 85%) var(--my, 10%), rgb(255 146 58 / .32), transparent 70%); opacity: .5; transition: opacity .5s; }
+.stat__in::after { content: ''; position: absolute; inset: 0; padding: 1px; border-radius: inherit; background: radial-gradient(260px circle at var(--mx, 100%) var(--my, 0%), #ffc27a, rgb(255 146 58 / .16) 70%); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
 .stat:hover .stat__in::before { opacity: 1; }
 .stat strong { position: relative; font: 500 clamp(3.4rem, 6vw, 6.4rem)/.95 var(--display); font-variant-numeric: lining-nums tabular-nums; letter-spacing: -.03em; color: var(--gold); }
 .stat span { position: relative; }
@@ -38,3 +38,14 @@
   .stat__in { padding: 18px; line-height: 1.35; }
 }
 @media (max-width: 520px) { .about__skills { columns: 1; } }
+
+.about__h .line + .line { color: #ef6a0c; }
+.stat--0 .stat__in { background: linear-gradient(145deg, #1d5cf0, #0b2f8f); }
+.stat--1 .stat__in { background: linear-gradient(145deg, #ff9d4d, #ff7a1a); }
+.stat--2 .stat__in, .stat--5 .stat__in { background: #061230; }
+.stat--3 .stat__in { background: #0d8a7e; }
+.stat--4 .stat__in { background: #ffc83d; }
+.stat--6 .stat__in { background: #dfeaff; }
+.stat strong { color: #fff; }
+.stat--1 .stat__in, .stat--4 .stat__in, .stat--6 .stat__in, .stat--1 strong, .stat--4 strong, .stat--6 strong { color: #061230; }
+.stat--0 strong, .stat--5 strong { color: #ffc83d; }

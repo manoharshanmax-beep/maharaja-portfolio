@@ -5,7 +5,7 @@ import Section from '../components/Section.jsx'
 import Stage from '../three/Stage.jsx'
 import { Heading } from '../components/Text.jsx'
 import { WEBGL } from '../lib/env.js'
-import { skills } from '../data/profile.js'
+import { profile, skills } from '../data/profile.js'
 import { recordsForTopic, unique } from '../data/selectors.js'
 
 const SkillsScene = lazy(() => import('../three/SkillsScene.jsx'))
@@ -22,7 +22,7 @@ export default function Expertise() {
   const s = skills.find((k) => k.name === name)
   const linked = unique(s.topics.flatMap(recordsForTopic).map((r) => r.title))
   return (
-    <Section id="expertise" bg="#101827" dust={{ shape: 'scatter', opacity: 0.4 }} className="expertise">
+    <Section id="expertise" bg="#123fa6" dust={{ shape: 'scatter', opacity: 0.4 }} className="expertise">
       <div className="expertise__head">
         <Heading id="expertise-title" lines={['A constellation', 'of skills.']} />
         {WEBGL && <button type="button" className="toggle" onClick={() => setList(!list)}>{list ? <Orbit size={17} /> : <List size={17} />}{list ? 'Show constellation' : 'Show as list'}</button>}
@@ -41,6 +41,8 @@ export default function Expertise() {
           </aside>
         </div>
       )}
+      <h3 className="sub tools__h">Digital toolkit</h3>
+      <ul className="tools">{profile.tools.map((t) => <li key={t}>{t}</li>)}</ul>
     </Section>
   )
 }

@@ -58,13 +58,13 @@ export const spineTexture = (b) =>
 
 export const titlePageTexture = (b) =>
   texture(720, 1040, (c) => {
-    c.fillStyle = '#f6efe0'; c.fillRect(0, 0, 720, 1040)
-    c.fillStyle = '#1b2233'; c.textAlign = 'center'
+    c.fillStyle = '#ffffff'; c.fillRect(0, 0, 720, 1040)
+    c.fillStyle = '#0b1f52'; c.textAlign = 'center'
     c.font = '500 25px "Space Grotesk Variable", sans-serif'; c.fillText(b.kind, 360, 170)
     c.font = '600 54px "Playfair Display Variable", Georgia, serif'
     const l = wrap(c, b.title, 560); l.forEach((t, i) => c.fillText(t, 360, 300 + i * 66))
-    c.fillStyle = '#8a6526'; c.fillRect(310, 320 + l.length * 66, 100, 2)
-    c.fillStyle = '#1b2233'; c.font = 'italic 500 38px "Cormorant Garamond Variable", Georgia, serif'
+    c.fillStyle = '#ff7a1a'; c.fillRect(310, 320 + l.length * 66, 100, 2)
+    c.fillStyle = '#0b1f52'; c.font = 'italic 500 38px "Cormorant Garamond Variable", Georgia, serif'
     c.fillText('Dr. M. Maharaja', 360, 400 + l.length * 66)
     c.font = '500 25px "Space Grotesk Variable", sans-serif'
     if (b.publisher) c.fillText(b.publisher, 360, 880)

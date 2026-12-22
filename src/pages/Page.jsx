@@ -6,7 +6,7 @@ export default function Page({ title, lines, children }) {
   useEffect(() => {
     const before = document.title
     document.title = `${title} | Dr. M. Maharaja`
-    document.body.style.backgroundColor = '#101827'
+    document.body.style.backgroundColor = '#0a2566'
     setDust({ shape: 'scatter', opacity: 0.35 })
     return () => { document.title = before }
   }, [title])

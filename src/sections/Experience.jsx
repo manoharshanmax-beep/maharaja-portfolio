@@ -13,7 +13,7 @@ function Arcade({ i }) {
   }
   const deep = 7, s = Math.pow(0.74, deep - 1), x = 400 + (vx - 400) * (1 - s), base = 620 - (1 - s) * 190
   return (
-    <svg className="arcade" viewBox="0 -90 800 730" aria-hidden="true">
+    <svg className={`arcade arcade--${i % 3}`} viewBox="0 -90 800 730" aria-hidden="true">
       <defs><radialGradient id={`lamp${i}`}><stop offset="0" stopColor="#ffe6b4" /><stop offset=".25" stopColor="#d4af72" stopOpacity=".55" /><stop offset="1" stopColor="#d4af72" stopOpacity="0" /></radialGradient></defs>
       <circle className="arcade__lamp" cx={x} cy={base - 90} r={150 + i * 60} fill={`url(#lamp${i})`} />
       {Array.from({ length: deep }, (_, k) => <path key={k} d={arch(k)} pathLength="1" style={{ '--k': k, opacity: 1 - k * 0.1 }} />)}
@@ -56,7 +56,7 @@ export default function Experience() {
     scrollTo(t.getBoundingClientRect().top + scrollY + (i / (experience.length - 1)) * (t.offsetHeight - innerHeight))
   }
   return (
-    <Section id="experience" bg="#08090C" dust={{ shape: 'wave', opacity: 0.55 }} className="experience">
+    <Section id="experience" bg="#061230" dust={{ shape: 'wave', opacity: 0.55 }} className="experience">
       <div ref={ref}>
         <Heading id="experience-title" lines={['A Journey of', 'Academic Excellence.']} />
         <div className="chapters-track" style={{ '--n': experience.length }}>

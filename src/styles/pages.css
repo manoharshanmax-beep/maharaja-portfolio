@@ -25,9 +25,9 @@
 .cv-wrap { position: relative; padding: 120px 16px 80px; }
 .cv-tools { display: flex; justify-content: center; gap: 12px; margin-bottom: 28px; }
 .cv { width: min(210mm, 100%); margin: auto; padding: clamp(24px, 7vw, 18mm); background: #fff; color: #1a1d24; font: 400 11pt/1.5 var(--body); box-shadow: 0 40px 100px rgb(0 0 0 / .5); color-scheme: light; }
-.cv header { border-bottom: 1.5pt solid #b08a45; padding-bottom: 12pt; }
+.cv header { border-bottom: 1.5pt solid #ff8a2b; padding-bottom: 12pt; }
 .cv h1 { font: 600 28pt/1.1 var(--display); }
-.cv h2 { font: 600 14.5pt/1.2 var(--display); color: #80591c; margin: 17pt 0 6pt; break-after: avoid; }
+.cv h2 { font: 600 14.5pt/1.2 var(--display); color: #be4e08; margin: 17pt 0 6pt; break-after: avoid; }
 .cv section > p + p, .cv__row + .cv__row { margin-top: 7pt; }
 .cv__row { display: grid; grid-template-columns: 27mm 1fr; gap: 5mm; break-inside: avoid; }
 .cv ul { list-style: disc; padding-left: 14pt; }

@@ -8,8 +8,9 @@ import { makeShape } from './shapes.js'
 const vertex = /* glsl */ `
   attribute vec3 aTo; attribute vec3 aSeed;
   uniform float uMix, uTime, uSize, uFlow; uniform vec2 uMouse;
-  varying float vGlow;
+  varying float vGlow; varying float vTone;
   void main() {
+    vTone = fract(aSeed.z * 7.31);
     float m = smoothstep(0., 1., clamp(uMix * 1.45 - aSeed.x * .45, 0., 1.));
     vec3 p = mix(position, aTo, m);
     float mid = sin(m * 3.14159);
@@ -24,11 +25,12 @@ const vertex = /* glsl */ `
     vGlow = .45 + .55 * sin(uTime * (.8 + aSeed.z * 1.6) + aSeed.x * 60.);
   }`
 const fragment = /* glsl */ `
-  uniform float uOpacity; varying float vGlow;
+  uniform float uOpacity; varying float vGlow; varying float vTone;
   void main() {
     float d = length(gl_PointCoord - .5);
     float a = smoothstep(.5, .0, d); a *= a;
-    gl_FragColor = vec4(mix(vec3(.74,.52,.25), vec3(1.,.87,.62), vGlow), a * uOpacity * (.45 + vGlow * .55));
+    vec3 c = vTone < .5 ? vec3(1., .56, .2) : vTone < .78 ? vec3(.36, .67, 1.) : vTone < .9 ? vec3(1., .8, .3) : vec3(1.);
+    gl_FragColor = vec4(mix(c * .8, mix(c, vec3(1.), .3), vGlow), a * uOpacity * (.45 + vGlow * .55));
   }`
 
 function Field({ count }) {

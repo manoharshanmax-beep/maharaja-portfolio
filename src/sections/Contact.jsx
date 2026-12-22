@@ -5,7 +5,6 @@ import Button, { CvButton } from '../components/Button.jsx'
 import { Heading } from '../components/Text.jsx'
 import { profile } from '../data/profile.js'
 import { FORMSPREE_ID } from '../lib/env.js'
-import { isDesktop } from '../lib/motion.js'
 import { copy } from '../lib/clipboard.js'
 
 const DRAFT = 'maharaja-contact-draft'
@@ -39,7 +38,7 @@ export default function Contact() {
     }
   }
   return (
-    <Section id="contact" bg="#101827" dust={{ shape: 'finale', opacity: isDesktop() ? 0.55 : 0.28 }} className="contact">
+    <Section id="contact" tone="light" className="contact">
       <Heading id="contact-title" lines={['Let’s Create', 'Something Meaningful.']} />
       <div className="contact__grid">
         <form onSubmit={submit}>

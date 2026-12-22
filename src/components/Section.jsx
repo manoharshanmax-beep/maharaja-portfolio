@@ -5,7 +5,7 @@ import { sections } from '../data/navigation.js'
 import { Scramble } from './Text.jsx'
 
 /* Shared shell: numbering, dark/light tone, background shift and dust shape. */
-export default function Section({ id, tone = 'dark', bg = '#08090C', dust, className = '', children, bare }) {
+export default function Section({ id, tone = 'dark', bg = '#061230', dust, className = '', children, bare }) {
   const ref = useRef()
   const index = sections.findIndex((s) => s.id === id)
   useGSAP(() => {

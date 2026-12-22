@@ -113,12 +113,12 @@ function Scene({ books, selected, onSelect }) {
           <Book key={b.id} book={b} slot={i - (books.length - 1) / 2} selected={selected === b.id} anySelected={!!selected} onSelect={onSelect} spin={spin} />
         ))}
         <RoundedBox args={[8, 0.16, 1.9]} radius={0.03} position={[0, -H / 2 - 0.09, 0.1]} receiveShadow castShadow>
-          <meshStandardMaterial color="#3a2416" roughness={0.48} metalness={0.05} />
+          <meshStandardMaterial color="#0f3a9c" roughness={0.4} metalness={0.05} />
         </RoundedBox>
-        <mesh position={[0, -H / 2 - 0.09, 1.056]}><boxGeometry args={[7.95, 0.025, 0.01]} /><meshStandardMaterial color="#d4af72" metalness={1} roughness={0.25} /></mesh>
+        <mesh position={[0, -H / 2 - 0.09, 1.056]}><boxGeometry args={[7.95, 0.025, 0.01]} /><meshStandardMaterial color="#ff8a2b" roughness={0.3} /></mesh>
         <mesh position={[0, 0, -0.85]} receiveShadow>
           <planeGeometry args={[24, 14]} />
-          <shadowMaterial opacity={0.2} color="#2a1c08" />
+          <shadowMaterial opacity={0.2} color="#0b2a66" />
         </mesh>
       </group>
     </>

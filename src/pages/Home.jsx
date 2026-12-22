@@ -19,7 +19,11 @@ export default function Home({ play }) {
   useEffect(() => {
     document.fonts?.ready.then(() => ScrollTrigger.refresh())
     const t = setTimeout(() => { ScrollTrigger.refresh(); if (state?.section) scrollTo(state.section, true) }, 120)
-    return () => clearTimeout(t)
+    /* opened lists and filters change the page height, so re-measure the scroll animations */
+    let h = document.body.offsetHeight, wait
+    const ro = new ResizeObserver(() => { if (document.body.offsetHeight !== h) { h = document.body.offsetHeight; clearTimeout(wait); wait = setTimeout(() => ScrollTrigger.refresh(), 150) } })
+    ro.observe(document.body)
+    return () => { clearTimeout(t); clearTimeout(wait); ro.disconnect() }
   }, [state])
   return (
     <>

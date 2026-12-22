@@ -1,7 +1,6 @@
 import { useRef } from 'react'
-import full from '../assets/portrait-1122.webp'
-import small from '../assets/portrait-640.webp'
 import Section from '../components/Section.jsx'
+import Img from '../components/Img.jsx'
 import Tilt from '../components/Tilt.jsx'
 import { Counter, Heading, Words } from '../components/Text.jsx'
 import { profile, stats } from '../data/profile.js'
@@ -24,7 +23,7 @@ export default function About() {
         <Heading id="about-title" lines={['Beyond the', 'Classroom.']} className="about__h" />
         <div className="about__grid">
           <figure className="about__photo" onPointerEnter={() => { warp(26); gsap.delayedCall(0.35, warp, [0]) }}>
-            <img src={full} srcSet={`${small} 640w, ${full} 1122w`} sizes="(min-width: 900px) 42vw, 92vw" width="1122" height="1402" loading="lazy" alt="Dr. M. Maharaja, studio portrait" />
+            <Img name="portrait" sizes="(min-width: 900px) 42vw, 92vw" alt="Dr. M. Maharaja, studio portrait" />
           </figure>
           <div className="about__text">
             <Words className="about__lead">{profile.description}</Words>
