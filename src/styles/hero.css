@@ -13,8 +13,8 @@
 .orbits__track { stroke: rgb(255 146 58 / .32); stroke-width: 1; }
 .orbits__beam { stroke: #ffc27a; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 13 87; animation: orbit linear infinite; filter: drop-shadow(0 0 6px var(--gold)); }
 @keyframes orbit { to { stroke-dashoffset: -100; } }
-.hero__sym { position: absolute; color: var(--gold); font-family: var(--quote); line-height: 1; opacity: .8; }
-.hero__sym i { display: block; }
+.hero__sym { position: absolute; color: var(--gold); font-family: var(--display); font-weight: 600; line-height: 1; opacity: .8; }
+.hero__sym i { display: block; font-style: normal; }
 .hero__shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, var(--black), transparent 22%), linear-gradient(90deg, rgb(6 18 48 / .82), transparent 56%); }
 .hero__copy { position: absolute; left: var(--edge); top: 54%; translate: 0 -50%; width: min(58vw, 980px); }
 .hero__roles { display: flex; gap: 14px; font: 500 1.0625rem/1 var(--label); color: var(--gold); margin-bottom: clamp(12px, 2.4vh, 26px); }
@@ -60,7 +60,9 @@
 .ticker ul { flex: none; display: flex; animation: tick 34s linear infinite; }
 .ticker li { padding-right: 52px; white-space: nowrap; }
 .ticker b { margin-right: 10px; }
+.ticker li::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 14px; border-radius: 50%; background: #0d2d78; }
 @keyframes tick { to { transform: translateX(-100%); } }
 .hero__copy { top: 51%; }
 .hero__scroll { bottom: 62px; }
 @media (max-width: 899px) { .hero__bars { inset: auto -4% 14% -4%; height: 74%; } .hero__copy { top: auto; } .hero { padding-bottom: 100px; } }
+@media (max-width: 899px) { .hero__sym:nth-of-type(4), .hero__sym:nth-of-type(5) { display: none; } }

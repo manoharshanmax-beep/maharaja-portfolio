@@ -28,7 +28,7 @@ The records come from his resume. The site shows a detail only when it exists. A
 
 ```js
 // src/data/archive.js, format only
-{ title: '…', topics: ['Commerce'], glyph: 'Σ', type: 'Workshop', institution: '…', location: '…', date: '…', year: 2024, details: '…' }
+{ title: '…', topics: ['Commerce'], glyph: '₹', type: 'Workshop', institution: '…', location: '…', date: '…', year: 2024, details: '…' }
 ```
 
 **Book covers** are concept designs and are labelled so. To use a real cover on phones and the publication page, put the image in `public/` and set `officialCover: '/cover.jpg'` on the book. The 3D shelf keeps the concept design.

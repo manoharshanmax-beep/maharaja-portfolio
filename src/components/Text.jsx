@@ -40,7 +40,7 @@ export function Words({ children, className = '' }) {
   return <p ref={ref} className={className}>{children.split(' ').map((w, i) => <Fragment key={i}>{i > 0 && ' '}<span>{w}</span></Fragment>)}</p>
 }
 
-const GLYPHS = 'ΣμσβχρπλΔ∂√∞≈≠%₹'
+const GLYPHS = '₹$€£¥%&@#'
 export function Scramble({ children, className = '' }) {
   const ref = useRef()
   useGSAP(() => {

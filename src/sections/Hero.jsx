@@ -7,7 +7,7 @@ import Img from '../components/Img.jsx'
 import { Chars } from '../components/Text.jsx'
 import Button, { CvButton } from '../components/Button.jsx'
 
-const SYMBOLS = [['Σ', 4, 20, 1.4], ['χ²', 88, 16, 0.9], ['β', 93, 52, 1.6], ['σ', 10, 62, 0.8], ['₹', 80, 82, 1.2], ['Dr', 0, 42, 1.1], ['μ', 70, 5, 0.7], ['Cr', 97, 33, 0.9], ['↗', 18, 6, 1]]
+const SYMBOLS = [['₹', 4, 20, 1.5], ['$', 88, 16, 1], ['%', 93, 52, 1.6], ['€', 2, 64, 1], ['GST', 1, 84, 0.6], ['Dr', 0, 42, 1.1], ['£', 70, 5, 0.9], ['Cr', 77, 22, 0.8], ['¥', 18, 6, 1]]
 const cut = `${import.meta.env.BASE_URL}img/hero-800.webp`
 const BARS = [22, 34, 30, 48, 58, 74, 92]
 const RINGS = [[330, 74, -16, 15], [385, 104, 11, 21], [292, 128, -38, 27]]
@@ -106,7 +106,7 @@ export default function Hero({ play }) {
           </div>
         </div>
         <div data-depth="34" className="hero__layer"><Orbits front /></div>
-        {SYMBOLS.map(([s, x, y, d]) => <span key={s} className="hero__sym" data-depth={d * 46} style={{ left: `${x}%`, top: `${y}%`, fontSize: `${1 + d * 0.95}rem` }} aria-hidden="true"><i>{s}</i></span>)}
+        {SYMBOLS.map(([s, x, y, d]) => <span key={s} className="hero__sym" data-depth={d * 46} style={{ left: `${x}%`, top: `${y}%`, fontSize: `${1.3 + d * 1.3}rem` }} aria-hidden="true"><i>{s}</i></span>)}
       </div>
       <div className="hero__shade" />
       <div className="hero__copy">
@@ -124,7 +124,7 @@ export default function Hero({ play }) {
           </div>
         </div>
       </div>
-      <div className="ticker" aria-hidden="true">{[0, 1].map((k) => <ul key={k}>{stats.map((t) => <li key={t.label}><b>▲ {t.value}{t.plus && '+'}</b>{t.label}</li>)}</ul>)}</div>
+      <div className="ticker" aria-hidden="true">{[0, 1].map((k) => <ul key={k}>{stats.map((t) => <li key={t.label}><b>{t.value}{t.plus && '+'}</b>{t.label}</li>)}</ul>)}</div>
       <button type="button" className="hero__scroll hero__fade" onClick={() => scrollTo('about')}><span>Scroll</span><i aria-hidden="true" /></button>
     </section>
   )
