@@ -22,8 +22,8 @@ function Link({ from, to, strength, state }) {
   })
   return (
     <>
-      <mesh><tubeGeometry args={[curve, 40, 0.008 + strength * 0.008, 8]} /><meshBasicMaterial ref={mat} color="#d4af72" transparent opacity={0.4} /></mesh>
-      <mesh ref={pulse}><sphereGeometry args={[0.045, 12, 12]} /><meshBasicMaterial color="#fff0cf" /></mesh>
+      <mesh><tubeGeometry args={[curve, 40, 0.008 + strength * 0.008, 8]} /><meshBasicMaterial ref={mat} color="#5fb2f7" transparent opacity={0.4} /></mesh>
+      <mesh ref={pulse}><sphereGeometry args={[0.045, 12, 12]} /><meshBasicMaterial color="#0b62c4" /></mesh>
     </>
   )
 }
@@ -45,6 +45,8 @@ function Scene({ fields, links, active, onSelect, labels }) {
   return (
     <>
       <Studio />
+      <ambientLight intensity={0.8} />
+      <directionalLight position={[3, 5, 5]} intensity={1.6} />
       <group ref={group} scale={Math.min(1, viewport.width / 6.6)}>
         {links.map((l) => (
           <Link key={l.a + l.b} from={pos[fields.indexOf(l.a)]} to={pos[fields.indexOf(l.b)]} strength={l.via.length} state={!active ? 'idle' : l.a === active || l.b === active ? 'on' : 'off'} />
@@ -53,7 +55,7 @@ function Scene({ fields, links, active, onSelect, labels }) {
           <group key={f} position={pos[i]}>
             <mesh onClick={(e) => { e.stopPropagation(); onSelect(f) }}>
               <icosahedronGeometry args={[0.13 + degree(f) * 0.035, 4]} />
-              <meshStandardMaterial color={linked(f) ? '#e0b970' : '#4a4433'} metalness={1} roughness={0.22} />
+              <meshStandardMaterial color={linked(f) ? '#6bb8f8' : '#dcebf8'} metalness={0.25} roughness={0.22} />
             </mesh>
             <Anchor labels={labels} id={f} y={-0.24 - degree(f) * 0.035} />
           </group>
@@ -68,7 +70,7 @@ export default function NetworkScene({ live, ...props }) {
   const { fields, links, active, onSelect } = props
   return (
     <>
-      <Canvas dpr={[1, 1.75]} frameloop={live ? 'always' : 'never'} camera={{ position: [0, 0, 7], fov: 42 }} gl={{ alpha: true, antialias: true }}>
+      <Canvas flat dpr={[1, 1.75]} frameloop={live ? 'always' : 'never'} camera={{ position: [0, 0, 7], fov: 42 }} gl={{ alpha: true, antialias: true }}>
         <Scene {...props} labels={labels} />
       </Canvas>
       <div className="labels">

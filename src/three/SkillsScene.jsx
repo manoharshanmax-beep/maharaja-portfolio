@@ -27,10 +27,10 @@ function Ring({ ring, items, start, active, onSelect, paused, labels }) {
   const has = items.some((s) => s.name === active)
   return (
     <group ref={g} rotation={[ring.tilt[0], ring.tilt[1], 0]}>
-      <mesh><torusGeometry args={[ring.r, has ? 0.014 : 0.007, 8, 160]} /><meshStandardMaterial color="#d4af72" metalness={1} roughness={0.3} /></mesh>
+      <mesh><torusGeometry args={[ring.r, has ? 0.014 : 0.007, 8, 160]} /><meshStandardMaterial color="#8cc9fb" roughness={0.4} /></mesh>
       {items.map((s, i) => (
         <group key={s.name} ref={(n) => { nodes.current[i] = n }}>
-          <mesh onClick={(e) => { e.stopPropagation(); onSelect(s.name) }}><sphereGeometry args={[active === s.name ? 0.13 : 0.08, 24, 24]} /><meshStandardMaterial color="#f0cf8e" metalness={1} roughness={0.18} /></mesh>
+          <mesh onClick={(e) => { e.stopPropagation(); onSelect(s.name) }}><sphereGeometry args={[active === s.name ? 0.13 : 0.08, 24, 24]} /><meshStandardMaterial color="#3b9bf0" metalness={0.2} roughness={0.2} /></mesh>
           <Anchor labels={labels} id={s.name} />
         </group>
       ))}
@@ -52,8 +52,10 @@ function Scene({ groups, active, onSelect, paused, labels }) {
   return (
     <>
       <Studio />
+      <ambientLight intensity={0.7} />
+      <directionalLight position={[3, 5, 5]} intensity={1.8} />
       <group ref={group} scale={Math.min(1.12, viewport.width / 10)}>
-        <mesh ref={core}><icosahedronGeometry args={[0.62, 1]} /><meshStandardMaterial color="#d9b069" metalness={1} roughness={0.2} flatShading /></mesh>
+        <mesh ref={core}><icosahedronGeometry args={[0.62, 1]} /><meshStandardMaterial color="#7fc3fb" metalness={0.15} roughness={0.25} flatShading /></mesh>
         <Anchor labels={labels} id="core" />
         {groups.map(([name, items], i) => <Ring key={name} ring={RINGS[i]} items={items} start={starts[i]} active={active} onSelect={onSelect} paused={paused} labels={labels} />)}
       </group>
@@ -66,7 +68,7 @@ export default function SkillsScene({ live, ...props }) {
   const { groups, active, onSelect } = props
   return (
     <>
-      <Canvas dpr={[1, 1.75]} frameloop={live ? 'always' : 'never'} camera={{ position: [0, 0, 9.4], fov: 42 }} gl={{ alpha: true, antialias: true }}>
+      <Canvas flat dpr={[1, 1.75]} frameloop={live ? 'always' : 'never'} camera={{ position: [0, 0, 9.4], fov: 42 }} gl={{ alpha: true, antialias: true }}>
         <Scene {...props} labels={labels} paused={paused} />
       </Canvas>
       <div className="labels">

@@ -3,14 +3,13 @@ import { Printer } from 'lucide-react'
 import { profile, stats, education, experience, books, skills } from '../data/profile.js'
 import { lectures, activities, awards } from '../data/archive.js'
 import { CV_URL, PREVIEW } from '../lib/env.js'
-import { setDust } from '../lib/dustStore.js'
 
 const line = (...x) => x.filter(Boolean).join(', ')
 
 /* Public-safe CV: no home address, phone number or personal details.
    public/cv/Dr-M-Maharaja-CV.pdf is this page printed to PDF. */
 export default function Cv() {
-  useEffect(() => { document.title = 'Curriculum vitae | Dr. M. Maharaja'; setDust({ opacity: 0 }) }, [])
+  useEffect(() => { document.title = 'Curriculum vitae | Dr. M. Maharaja' }, [])
   const filled = activities.filter((a) => a.items.length)
   return (
     <div className="cv-wrap">

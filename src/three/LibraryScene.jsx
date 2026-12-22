@@ -30,7 +30,7 @@ function Page({ i, thickness, open, width }) {
   })
   return (
     <mesh ref={mesh} geometry={geo} position={[0.02, 0, thickness / 2 - 0.012 - i * 0.004]} castShadow receiveShadow>
-      <meshStandardMaterial color="#f4ecda" side={THREE.DoubleSide} roughness={0.95} />
+      <meshStandardMaterial color="#ffffff" side={THREE.DoubleSide} roughness={0.95} />
     </mesh>
   )
 }
@@ -78,10 +78,10 @@ function Book({ book, slot, selected, anySelected, onSelect, spin }) {
         <boxGeometry args={[width - 0.07, H - 0.09, t - 0.055]} />
         <meshStandardMaterial attach="material-0" map={tex.edge} />
         <meshStandardMaterial attach="material-1" map={tex.edge} />
-        <meshStandardMaterial attach="material-2" color="#ece1c8" />
-        <meshStandardMaterial attach="material-3" color="#ece1c8" />
+        <meshStandardMaterial attach="material-2" color="#f3f8fd" />
+        <meshStandardMaterial attach="material-3" color="#f3f8fd" />
         <meshStandardMaterial attach="material-4" map={tex.title} roughness={0.95} />
-        <meshStandardMaterial attach="material-5" color="#ece1c8" />
+        <meshStandardMaterial attach="material-5" color="#f3f8fd" />
       </mesh>
       {Array.from({ length: PAGES - 1 }, (_, i) => <Page key={i} i={i} thickness={t} open={open} width={width - 0.07} />)}
       <group ref={hinge} position={[0, 0, t / 2]}>
@@ -89,7 +89,7 @@ function Book({ book, slot, selected, anySelected, onSelect, spin }) {
           <boxGeometry args={[width, H, 0.035]} />
           {[0, 1, 2, 3].map((k) => <meshStandardMaterial key={k} attach={`material-${k}`} color={book.colour} {...cloth} />)}
           <meshStandardMaterial attach="material-4" map={tex.cover} roughness={0.42} metalness={0.18} />
-          <meshStandardMaterial attach="material-5" color="#d9c7a0" roughness={0.9} />
+          <meshStandardMaterial attach="material-5" color="#cfe6fb" roughness={0.9} />
         </mesh>
       </group>
     </group>
@@ -104,8 +104,8 @@ function Scene({ books, selected, onSelect }) {
   return (
     <>
       <Studio />
-      <ambientLight intensity={0.55} />
-      <directionalLight position={[-3.5, 6, 6]} intensity={2.4} color="#fff1d8" castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-radius={6}>
+      <ambientLight intensity={0.9} />
+      <directionalLight position={[-3.5, 6, 6]} intensity={1.5} color="#ffffff" castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-radius={6}>
         <orthographicCamera attach="shadow-camera" args={[-6, 6, 5, -4, 0.1, 20]} />
       </directionalLight>
       <group scale={scale} position-y={-0.12}>
@@ -113,12 +113,12 @@ function Scene({ books, selected, onSelect }) {
           <Book key={b.id} book={b} slot={i - (books.length - 1) / 2} selected={selected === b.id} anySelected={!!selected} onSelect={onSelect} spin={spin} />
         ))}
         <RoundedBox args={[8, 0.16, 1.9]} radius={0.03} position={[0, -H / 2 - 0.09, 0.1]} receiveShadow castShadow>
-          <meshStandardMaterial color="#3a2416" roughness={0.48} metalness={0.05} />
+          <meshStandardMaterial color="#ffffff" roughness={0.5} />
         </RoundedBox>
-        <mesh position={[0, -H / 2 - 0.09, 1.056]}><boxGeometry args={[7.95, 0.025, 0.01]} /><meshStandardMaterial color="#d4af72" metalness={1} roughness={0.25} /></mesh>
+        <mesh position={[0, -H / 2 - 0.09, 1.056]}><boxGeometry args={[7.95, 0.025, 0.01]} /><meshStandardMaterial color="#6db8f8" roughness={0.3} /></mesh>
         <mesh position={[0, 0, -0.85]} receiveShadow>
           <planeGeometry args={[24, 14]} />
-          <shadowMaterial opacity={0.2} color="#2a1c08" />
+          <shadowMaterial opacity={0.16} color="#0b3a70" />
         </mesh>
       </group>
     </>
@@ -127,7 +127,7 @@ function Scene({ books, selected, onSelect }) {
 
 export default function LibraryScene({ live, ...props }) {
   return (
-    <Canvas shadows={{ type: THREE.PCFShadowMap }} dpr={[1, 1.75]} frameloop={live ? 'always' : 'never'} camera={{ position: [0, 0.35, 7.6], fov: 34 }} gl={{ alpha: true, antialias: true }} onPointerMissed={() => props.onSelect(null)}>
+    <Canvas flat shadows={{ type: THREE.PCFShadowMap }} dpr={[1, 1.75]} frameloop={live ? 'always' : 'never'} camera={{ position: [0, 0.35, 7.6], fov: 34 }} gl={{ alpha: true, antialias: true }} onPointerMissed={() => props.onSelect(null)}>
       <Scene {...props} />
     </Canvas>
   )

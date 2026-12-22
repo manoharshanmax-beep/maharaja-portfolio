@@ -67,9 +67,9 @@ export const experience = [
 /* Optional fields: publisher, year, link, description.
    Set `officialCover` to an image path when the real cover is available. */
 export const books = [
-  { id: 'business-organisation', kind: 'Book', title: 'Business Organisation', isbn: '978-93-87299-10-5', publisher: 'ABC Publication, Delhi', topics: ['Commerce'], colour: '#14233f', foil: '#e2c086' },
-  { id: 'tourism-industry', kind: 'Book chapter', title: 'Tourism Industry – Issues and Challenges in Global Perspective', isbn: '978-93-341-8810-3', topics: ['Commerce'], colour: '#6b2430', foil: '#f0d6a4' },
-  { id: 'emerging-trends', kind: 'Book chapter', title: 'Emerging Trends in Commerce and Management', isbn: '978-81-183819-0-7', topics: ['Commerce'], colour: '#1f4a43', foil: '#e9cd97' },
+  { id: 'business-organisation', kind: 'Book', title: 'Business Organisation', isbn: '978-93-87299-10-5', publisher: 'ABC Publication, Delhi', topics: ['Commerce'], colour: '#1c5fa8', foil: '#ffffff' },
+  { id: 'tourism-industry', kind: 'Book chapter', title: 'Tourism Industry – Issues and Challenges in Global Perspective', isbn: '978-93-341-8810-3', topics: ['Commerce'], colour: '#8ccbfd', foil: '#0c2f57' },
+  { id: 'emerging-trends', kind: 'Book chapter', title: 'Emerging Trends in Commerce and Management', isbn: '978-81-183819-0-7', topics: ['Commerce'], colour: '#eaf5ff', foil: '#1c5fa8' },
 ]
 
 /* Research output totals. One mark is drawn per paper. */

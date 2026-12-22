@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import Thread from '../components/Thread.jsx'
 import Hero from '../sections/Hero.jsx'
 import About from '../sections/About.jsx'
 import Education from '../sections/Education.jsx'
@@ -23,7 +22,8 @@ export default function Home({ play }) {
   }, [state])
   return (
     <>
-      <div className="act-one"><Hero play={play} /><About /></div>
+      <Hero play={play} />
+      <About />
       <Education />
       <Experience />
       <Library />
@@ -33,7 +33,6 @@ export default function Home({ play }) {
       <Activities />
       <Achievements />
       <Contact />
-      <Thread />
     </>
   )
 }

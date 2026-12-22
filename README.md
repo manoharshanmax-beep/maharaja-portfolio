@@ -1,6 +1,6 @@
 # Dr. M. Maharaja: academic portfolio
 
-A cinematic portfolio built with React, Vite, GSAP ScrollTrigger, Framer Motion, React Three Fiber and Lenis.
+An animated portfolio built with React, Vite, GSAP ScrollTrigger, Framer Motion, React Three Fiber and Lenis. White and light-blue theme: colours are set at the top of `src/styles/base.css`.
 
 ## Run it
 
@@ -57,9 +57,9 @@ src/data/        content
 src/sections/    homepage sections
 src/pages/       routes: publications, archive, CV, 404
 src/components/  navigation, intro, buttons, text effects
-src/three/       3D scenes and the gold particle field
+src/three/       3D scenes, loaded only when scrolled near
 src/styles/      one stylesheet per area
-src/lib/         scrolling, particles, contact settings
+src/lib/         scrolling, contact settings
 ```
 
-The original portrait is `public/portrait-original.png`. The hero uses the same photograph with only its background removed.
+Photos load from `public/img` in three sizes (AVIF and WebP), with a skeleton until ready. The original portrait is `public/portrait-original.png`. The hero uses the same photograph with only its background removed.
