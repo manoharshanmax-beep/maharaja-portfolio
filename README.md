@@ -46,7 +46,7 @@ By default, Send opens the visitor's email app with the message filled in. To re
 | Vercel | Import the repository. `vercel.json` is included. |
 | Netlify | Import the repository. `netlify.toml` is included. |
 | Cloudflare Pages | Build command `npm run build`, output `dist`. |
-| GitHub Pages | Push to `main`, then Settings → Pages → Source: GitHub Actions. The workflow is included. |
+| GitHub Pages | Settings → Pages → Source: GitHub Actions, then run the included workflow from the Actions tab. |
 
 `sitemap.xml`, the canonical link and the social preview need the site's address. Vercel, Netlify, Cloudflare and the GitHub workflow supply it. For a custom domain, set `VITE_SITE_URL=https://your-domain`.
 
