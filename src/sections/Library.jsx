@@ -8,6 +8,7 @@ import BookCover from '../components/BookCover.jsx'
 import BookDetails from '../components/BookDetails.jsx'
 import { Heading } from '../components/Text.jsx'
 import { books } from '../data/profile.js'
+import { WEBGL } from '../lib/env.js'
 import { isDesktop } from '../lib/motion.js'
 
 const LibraryScene = lazy(() => import('../three/LibraryScene.jsx'))
@@ -20,7 +21,7 @@ const Shelf = () => (
 
 export default function Library() {
   const [id, setId] = useState(null)
-  const [desktop] = useState(isDesktop)
+  const [desktop] = useState(() => WEBGL && isDesktop())
   const book = books.find((b) => b.id === id)
   const opener = useRef()
   return (

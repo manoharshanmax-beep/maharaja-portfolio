@@ -4,6 +4,7 @@ import { List, Orbit } from 'lucide-react'
 import Section from '../components/Section.jsx'
 import Stage from '../three/Stage.jsx'
 import { Heading } from '../components/Text.jsx'
+import { WEBGL } from '../lib/env.js'
 import { skills } from '../data/profile.js'
 import { recordsForTopic, unique } from '../data/selectors.js'
 
@@ -16,7 +17,7 @@ const SkillList = () => (
 )
 
 export default function Expertise() {
-  const [list, setList] = useState(false)
+  const [list, setList] = useState(!WEBGL)
   const [name, setName] = useState('SPSS')
   const s = skills.find((k) => k.name === name)
   const linked = unique(s.topics.flatMap(recordsForTopic).map((r) => r.title))
@@ -24,7 +25,7 @@ export default function Expertise() {
     <Section id="expertise" bg="#101827" dust={{ shape: 'scatter', opacity: 0.4 }} className="expertise">
       <div className="expertise__head">
         <Heading id="expertise-title" lines={['A constellation', 'of skills.']} />
-        <button type="button" className="toggle" onClick={() => setList(!list)}>{list ? <Orbit size={17} /> : <List size={17} />}{list ? 'Show constellation' : 'Show as list'}</button>
+        {WEBGL && <button type="button" className="toggle" onClick={() => setList(!list)}>{list ? <Orbit size={17} /> : <List size={17} />}{list ? 'Show constellation' : 'Show as list'}</button>}
       </div>
       {list ? <SkillList /> : (
         <div className="orrery">

@@ -6,6 +6,7 @@ import Cursor from './components/Cursor.jsx'
 import Footer from './components/Footer.jsx'
 import Intro, { shouldPlayIntro } from './components/Intro.jsx'
 import Home from './pages/Home.jsx'
+import { WEBGL } from './lib/env.js'
 import { dust, setDust } from './lib/dustStore.js'
 import { scrollTo, startSmoothScroll, ScrollTrigger } from './lib/motion.js'
 
@@ -15,12 +16,10 @@ const Archive = lazy(() => import('./pages/Archive.jsx'))
 const Cv = lazy(() => import('./pages/Cv.jsx'))
 const NotFound = lazy(() => import('./pages/NotFound.jsx'))
 
-const webgl = (() => { try { return !!document.createElement('canvas').getContext('webgl2') } catch { return false } })()
-
 function DustLayer() {
   const [front, setFront] = useState(dust.front)
   useEffect(() => { const f = (d) => setFront(d.front); dust.listeners.add(f); return () => dust.listeners.delete(f) }, [])
-  return webgl && <div className={`dust ${front ? 'dust--front' : ''}`} aria-hidden="true"><Suspense fallback={null}><Dust /></Suspense></div>
+  return WEBGL && <div className={`dust ${front ? 'dust--front' : ''}`} aria-hidden="true"><Suspense fallback={null}><Dust /></Suspense></div>
 }
 
 export default function App() {
