@@ -1,0 +1,16 @@
+.lectures__bar { display: grid; gap: 12px; margin: clamp(34px, 6vh, 70px) 0 34px; }
+.talks { margin-bottom: 70px; }
+.talk { position: sticky; top: calc(96px + var(--i) * 9px); padding-bottom: 26px; }
+.talk__card { --shade: 0; position: relative; display: flex; flex-direction: column; min-height: min(66vh, 560px); padding: clamp(26px, 4vw, 60px); border-radius: 10px; overflow: hidden; color: var(--ivory); background: var(--navy); box-shadow: 0 -18px 50px -18px rgb(16 24 39 / .45); transform-origin: 50% 0; }
+.talk__card::after { content: ''; position: absolute; inset: 0; background: var(--black); opacity: var(--shade); pointer-events: none; }
+.talk__card--1 { background: linear-gradient(135deg, #dcbb82, #c39650); color: var(--black); }
+.talk__card--2 { background: var(--black); }
+.talk__card--3 { background: #e6dfcf; color: var(--ink); }
+.talk__glyph { position: absolute; right: 3%; bottom: -.16em; font: 500 min(38vw, 66vh)/1 var(--quote); font-style: italic; opacity: .2; pointer-events: none; }
+.talk h3 { position: relative; max-width: 12em; font: 500 clamp(2.1rem, 6vw, 6.2rem)/1 var(--display); letter-spacing: -.028em; text-wrap: balance; }
+.talk__where, .talk details { position: relative; margin-top: 22px; max-width: 60ch; }
+.talk summary { cursor: pointer; font-family: var(--label); }
+.talk__topics { position: relative; display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 40px; }
+.talk__topics span { padding: 8px 16px; border: 1px solid currentColor; border-radius: 99px; font: 500 .9375rem/1.1 var(--label); }
+@media (max-width: 899px) { .talk { top: calc(74px + var(--i) * 6px); padding-bottom: 18px; } .talk__card { min-height: 56svh; } }
+@media (prefers-reduced-motion: reduce) { .talk { position: static; } }
